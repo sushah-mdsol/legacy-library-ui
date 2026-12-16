@@ -11,7 +11,7 @@ import CheckoutModal from "./CheckoutModal"
 import LoanFilterBar from "./LoanFilterBar"
 
 export class LoanList extends React.Component {
-  state = { showCheckout: false, hideReturned: false, filter: { memberId: 0, text: "" } }
+  state = { showCheckout: false, hideReturned: false, filter: { memberId: 0, text: "" }, selected: {} }
 
   componentDidMount() {
     this.props.loadLoans()
@@ -23,7 +23,29 @@ export class LoanList extends React.Component {
 
   title = l => (findById(this.props.books, l.bookId) || {}).title
 
+  toggle = id => this.setState({ selected: { ...this.state.selected, [id]: !this.state.selected[id] } })
+
+  returnSelected = () => {
+    Object.keys(this.state.selected)
+      .filter(id => this.state.selected[id])
+      .forEach(id => this.props.returnLoan(Number(id)))
+    this.setState({ selected: {} })
+  }
+
   columns = () => [
+    {
+      header: "",
+      get: l =>
+        l.returnedOn ? null : (
+          <input
+            type="checkbox"
+            aria-label={"Select loan " + l.id}
+            checked={!!this.state.selected[l.id]}
+            onClick={e => e.stopPropagation()}
+            onChange={() => this.toggle(l.id)}
+          />
+        )
+    },
     { header: "Book", get: this.title },
     { header: "Member", get: l => (findById(this.props.members, l.memberId) || {}).name },
     { header: "Out", get: l => formatDate(l.checkedOut) },
@@ -59,6 +81,14 @@ export class LoanList extends React.Component {
           id="btnHideReturned"
           label={this.state.hideReturned ? "Show returned" : "Hide returned"}
           onPress={() => this.setState({ hideReturned: !this.state.hideReturned })}
+        />
+        <AppButton
+          id="btnReturnSelected"
+          label={
+            "Return selected (" + Object.keys(this.state.selected).filter(id => this.state.selected[id]).length + ")"
+          }
+          busy={!Object.keys(this.state.selected).some(id => this.state.selected[id])}
+          onPress={this.returnSelected}
         />
         <LoanFilterBar
           members={members}

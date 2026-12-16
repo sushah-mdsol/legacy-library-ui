@@ -24,6 +24,7 @@
 .gw-dlg-body { padding: 10px; }
 .gw-dlg-foot { padding: 6px 10px; text-align: right; }
 .gw-growl { position: fixed; bottom: 10px; right: 10px; background: #ffffe1; border: 1px solid #000; padding: 6px 10px; z-index: 200; }
+.gw-growl-1 { background: #fff3c4; }
 .gw-growl-2 { background: #ffd0d0; }
 .gw-tabs { border-bottom: 2px solid #808080; margin-bottom: 8px; }
 .gw-tab { display: inline-block; padding: 4px 14px; border: 2px outset #fff; border-bottom: none; background: #c0c0c0; cursor: pointer; }

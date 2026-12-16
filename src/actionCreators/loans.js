@@ -19,6 +19,7 @@ export const checkOut = (bookId, memberId) => (dispatch, getState) => {
   return Loans.checkOut(bookId, memberId).then(loan => {
     dispatch({ type: T.LOAN_ADDED, loan })
     Growl.notify(0, "Checked out")
+    if (book && book.available <= 1) Growl.notify(1, "That was the last available copy")
   })
 }
 

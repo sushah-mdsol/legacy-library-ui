@@ -16,7 +16,9 @@ export const validate = b => {
   const errors = {}
   if (!b.title) errors.title = "Title is required"
   if (!b.author) errors.author = "Author is required"
-  if (!isValidIsbn(b.isbn)) errors.isbn = "Invalid ISBN"
+  if (!isValidIsbn(b.isbn))
+    errors.isbn =
+      'Invalid ISBN. <a href="https://www.isbn-international.org" target="_blank" rel="noopener noreferrer">What is an ISBN?</a>'
   const year = parseInt(b.publishedYear)
   if (!year || year < 1000 || year > MAX_YEAR) errors.publishedYear = "Enter a valid year"
   if (b.copies < 1) errors.copies = "At least one copy"
