@@ -1,0 +1,87 @@
+{
+  "name": "library-manager-ui",
+  "version": "1.9.4",
+  "private": true,
+  "description": "Library manager UI (formerly BookTrack, formerly Shelfmaster)",
+  "scripts": {
+    "start": "concurrently \"npm run api\" \"npm run dev\"",
+    "api": "node server/index.js",
+    "dev": "webpack-dev-server --mode development --port 4300",
+    "build": "webpack --mode production",
+    "lint": "eslint src --ext .js",
+    "format": "prettier --write \"src/**/*.js\"",
+    "flow": "flow check",
+    "test": "jest",
+    "jest:coverage": "jest --coverage",
+    "precommit": "npm run lint"
+  },
+  "dependencies": {
+    "axios": "^0.21.1",
+    "moment": "^2.24.0",
+    "prop-types": "^15.7.2",
+    "ramda": "^0.26.1",
+    "react": "16.13.1",
+    "react-dom": "16.13.1",
+    "react-redux": "7.2.1",
+    "react-router-dom": "5.3.1",
+    "redux": "4.0.5",
+    "redux-thunk": "^2.3.0",
+    "reselect": "^4.0.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.5.5",
+    "@babel/plugin-proposal-class-properties": "^7.4.0",
+    "@babel/plugin-proposal-object-rest-spread": "^7.4.0",
+    "@babel/plugin-transform-async-to-generator": "^7.4.0",
+    "@babel/polyfill": "^7.4.0",
+    "@babel/preset-env": "^7.5.5",
+    "@babel/preset-flow": "^7.0.0",
+    "@babel/preset-react": "^7.0.0",
+    "babel-eslint": "^10.0.1",
+    "babel-jest": "^26.1.0",
+    "babel-loader": "^8.0.6",
+    "body-parser": "^1.18.3",
+    "cheerio": "1.0.0-rc.3",
+    "concurrently": "^4.1.2",
+    "cors": "^2.8.4",
+    "css-loader": "^2.1.1",
+    "enzyme": "^3.9.0",
+    "enzyme-adapter-react-16": "1.15.6",
+    "eslint": "^5.15.3",
+    "eslint-plugin-flowtype": "^3.4.2",
+    "eslint-plugin-prettier": "^3.0.1",
+    "eslint-plugin-react": "7.20.0",
+    "eslint-plugin-react-hooks": "^4.2.0",
+    "express": "^4.16.3",
+    "flow-bin": "^0.95.1",
+    "html-webpack-plugin": "^3.2.0",
+    "jest": "26.1.0",
+    "prettier": "^1.16.4",
+    "react-test-renderer": "16.8.6",
+    "redux-mock-store": "^1.5.3",
+    "style-loader": "^0.23.0",
+    "webpack": "^4.20.2",
+    "webpack-cli": "^3.3.12",
+    "webpack-dev-server": "^3.2.1"
+  },
+  "jest": {
+    "transform": {
+      "^.+\\.jsx?$": "babel-jest"
+    },
+    "testURL": "http://localhost/",
+    "setupFilesAfterEnv": [
+      "<rootDir>/src/setupTests.js"
+    ],
+    "moduleNameMapper": {
+      "\\.(css|scss)$": "<rootDir>/src/__mocks__/styleMock.js"
+    },
+    "coverageThreshold": {
+      ".": {
+        "branches": 10,
+        "functions": 10,
+        "lines": 10,
+        "statements": 10
+      }
+    }
+  }
+}

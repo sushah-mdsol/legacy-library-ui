@@ -1,0 +1,5 @@
+export const LOANS_LOADED = "LOANS_LOADED"
+export const MEMBERS_LOADED = "MEMBERS_LOADED"
+export const LOAN_ADDED = "LOAN_ADDED"
+export const LOAN_RETURNED = "LOAN_RETURNED"
+export const LOANS_REQUEST = "LOANS_REQUEST"

@@ -1,0 +1,15 @@
+{
+  "root": true,
+  "env": { "browser": true, "node": true, "es6": true, "jest": true },
+  "parser": "babel-eslint",
+  "parserOptions": { "ecmaVersion": 6, "sourceType": "module", "ecmaFeatures": { "jsx": true } },
+  "extends": ["eslint:recommended", "plugin:flowtype/recommended", "plugin:react/recommended", "plugin:react-hooks/recommended"],
+  "plugins": ["flowtype", "prettier"],
+  "rules": {
+    "prettier/prettier": "warn",
+    "no-console": "off",
+    "no-unused-vars": "warn",
+    "react/prop-types": "off",
+    "react/display-name": "off"
+  }
+}

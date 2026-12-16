@@ -1,0 +1,8 @@
+[ignore]
+.*/node_modules/.*
+.*/server/.*
+
+[options]
+module.file_ext=.js
+module.file_ext=.css
+module.name_mapper.extension='css' -> '<PROJECT_ROOT>/src/__mocks__/styleMock.js'
